@@ -1,0 +1,129 @@
+/* Responsive styles for login page */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    height: auto;
+    min-height: 100vh;
+    display: block;
+  }
+  .container {
+    padding: 16px;
+  }
+  .card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .icon {
+    font-size: 44px;
+  }
+  .btn {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .card {
+    padding: 10px;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  .icon {
+    font-size: 32px;
+  }
+}
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 60px;
+      color: #4e54c8;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #333;
+    }
+
+    p.subtitle {
+      margin: 5px 0 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 350px;
+      margin: auto;
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #222;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #444;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4e54c8;
+      box-shadow: 0 0 5px rgba(78, 84, 200, 0.4);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #4e54c8, #8f94fb);
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #3d40a0, #6d72e8);
+    }

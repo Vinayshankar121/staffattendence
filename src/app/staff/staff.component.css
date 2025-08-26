@@ -1,0 +1,259 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6fa;
+}
+
+/* ====== Top Navigation Bar ====== */
+.navbar {
+  background: #fff;
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* ✅ allow wrap on small screens */
+}
+
+.navbar .title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.logout-btn {
+  background: #f5f6fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #eee;
+}
+
+/* ====== Dashboard Content ====== */
+.container {
+  padding: 20px 30px;
+}
+
+.dashboard-header {
+  background: linear-gradient(90deg, #4e54c8, #0072ff);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.dashboard-header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  font-weight: normal;
+  opacity: 0.9;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.card h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* ✅ handle small widths */
+}
+
+.status span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.available {
+  background: green;
+}
+
+.notavailable {
+  background: red;
+}
+
+/* Radio Buttons */
+.status-options {
+  margin-top: 12px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ wrap on small devices */
+}
+
+.status-options label {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.status-options input[type="radio"] {
+  accent-color: #0072ff;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Personal Info */
+.personal-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 40px;
+  font-size: 15px;
+}
+
+.personal-info div {
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-info label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.personal-info span {
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.personal-info i {
+  color: #4e54c8;
+}
+
+/* ✅ Popup Styles */
+.popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+  min-width: 250px;
+}
+
+.popup-content p {
+  margin: 0 0 15px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.popup-content button {
+  background: #0072ff;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.popup-content button:hover {
+  background: #0056cc;
+}
+
+/* ============================= */
+/* ✅ Responsive Breakpoints */
+/* ============================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .container {
+    padding: 15px 20px;
+  }
+
+  .dashboard-header {
+    font-size: 20px;
+    padding: 15px;
+  }
+
+  .personal-info {
+    grid-template-columns: 1fr; /* ✅ single column on tablets */
+    gap: 15px;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .dashboard-header {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .status-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .personal-info {
+    grid-template-columns: 1fr; /* ✅ stack details vertically */
+  }
+
+  .personal-info span {
+    font-size: 14px;
+  }
+}

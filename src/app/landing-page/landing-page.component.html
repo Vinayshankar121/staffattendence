@@ -1,0 +1,106 @@
+<div class="lp-header">
+	<div class="lp-header-row">
+		<div class="lp-header-left">
+			<div class="lp-header-icon">
+				<i class="fa fa-graduation-cap" aria-hidden="true"></i>
+			</div>
+			<div class="lp-header-content">
+				<h1 class="lp-title">College Staff Availability</h1>
+				<div class="lp-subtitle">Real-time staff presence for students and visitors</div>
+			</div>
+		</div>
+		<button class="login-btn lp-login-btn" (click)="navigateToLogin()">
+			<i class="fa fa-sign-in" aria-hidden="true"></i>
+			Staff Login
+		</button>
+	</div>
+</div>
+
+<!-- Info Box -->
+<div class="lp-info-box">
+	<span class="lp-public-access">Public Access</span>
+	Students can view real-time staff availability. Staff members can log in to update their attendance.
+</div>
+
+<!-- Summary Cards -->
+<div class="lp-summary-row">
+	<div class="lp-summary-card">
+		<div class="lp-summary-count lp-total-staff">{{ status.length }}</div>
+		<div class="lp-summary-label">Total Staff</div>
+	</div>
+	<div class="lp-summary-card">
+		<div class="lp-summary-count lp-available">{{ getAvailableCount() }}</div>
+		<div class="lp-summary-label">Available Now</div>
+	</div>
+	<div class="lp-summary-card">
+		<div class="lp-summary-count lp-notavailable">{{ getNotAvailableCount() }}</div>
+		<div class="lp-summary-label">Not Available</div>
+	</div>
+</div>
+
+<!-- Search & Filter -->
+<div class="lp-search-filter">
+	<div class="lp-search-title">
+		<i class="fa fa-filter" aria-hidden="true"></i>
+		Search & Filter Staff
+	</div>
+	<div class="lp-search-desc">Find specific staff members and check their current availability</div>
+	<div class="lp-search-row">
+		<input 
+			type="text" 
+			class="lp-search-input"
+			placeholder="Search by name or department..." 
+			[(ngModel)]="searchText"
+			(input)="filterData()" />
+		<button [ngClass]="{ 'active-filter': filterType === 'all' }" (click)="setFilter('all')" class="lp-filter-btn">All ({{ filteredStatus.length }})</button>
+		<button [ngClass]="{ 'active-filter': filterType === 'available' }" (click)="setFilter('available')" class="lp-filter-btn">Available ({{ getAvailableCount(filteredStatus) }})</button>
+		<button [ngClass]="{ 'active-filter': filterType === 'notavailable' }" (click)="setFilter('notavailable')" class="lp-filter-btn">Not Available ({{ getNotAvailableCount(filteredStatus) }})</button>
+	</div>
+</div>
+
+<!-- Staff Members Cards -->
+<div class="lp-staff-list">
+	<div class="lp-staff-list-title">Staff Members ({{ filteredStatus.length }} of {{ status.length }})</div>
+	<div class="lp-staff-cards">
+		<div class="lp-staff-card" *ngFor="let staff of filteredStatus">
+			<div class="lp-staff-status-top">
+				<span class="status-badge" [ngClass]="{
+					'available': staff[5] === 'Available',
+					'notavailable': staff[5] === 'NotAvailable'
+				}">
+					{{ staff[5] === 'Available' ? 'Available' : 'Not Available' }}
+				</span>
+			</div>
+			<div class="lp-staff-card-row">
+				
+				<div class="lp-staff-info">
+					<div class="lp-staff-name">{{ staff[0] }}</div>
+					<div class="lp-staff-designation">{{ staff[2] }}</div>
+					<div class="lp-staff-department">{{ staff[1] }}</div>
+				</div>
+			</div>
+			<div class="lp-staff-contact">
+				<div class="lp-staff-email" *ngIf="staff[3]">
+					<i class="fa fa-envelope" aria-hidden="true"></i>
+					{{ staff[3] }}
+				</div>
+				<div class="lp-staff-email" *ngIf="!staff[3]">
+					<i class="fa fa-envelope" aria-hidden="true"></i>
+					N/A
+				</div>
+				<div class="lp-staff-phone" *ngIf="staff[4]">
+					<i class="fa fa-phone" aria-hidden="true"></i>
+					{{ staff[4] }}
+				</div>
+				<div class="lp-staff-phone" *ngIf="!staff[4]">
+					<i class="fa fa-phone" aria-hidden="true"></i>
+					N/A
+				</div>
+				<div class="lp-staff-lastseen">
+					<i class="fa fa-clock-o" aria-hidden="true"></i>
+					Last seen: {{ staff[6] ? (staff[6] | date:'MMM d, y, hh:mm a') : 'N/A' }}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

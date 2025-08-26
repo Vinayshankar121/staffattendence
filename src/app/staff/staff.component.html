@@ -1,0 +1,84 @@
+<!-- Top Navbar -->
+<div class="navbar">
+  <div class="title">Staff Portal</div>
+  <button class="logout-btn" (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </button>
+</div>
+
+<div class="container">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    Staff Dashboard
+    <p>Manage your profile and availability</p>
+  </div>
+
+  <!-- Current Status Card -->
+  <div class="card">
+    <h3><i class="fa-solid fa-user-check"></i> Current Status</h3>
+    <div class="status">
+      <span>
+        <span class="status-dot"
+              [ngClass]="{'available': staff?.status === 'Available', 'notavailable': staff?.status === 'NotAvailable'}">
+        </span>
+        {{ staff?.status }}
+      </span>
+    </div>
+
+    <!-- Radio Buttons -->
+    <div class="status-options">
+      <label>
+        <input type="radio" name="status" value="Available"
+               [checked]="staff?.status === 'Available'"
+               (change)="onStatusChange('Available')" />
+        Available
+      </label>
+
+      <label>
+        <input type="radio" name="status" value="NotAvailable"
+               [checked]="staff?.status === 'NotAvailable'"
+               (change)="onStatusChange('NotAvailable')" />
+        Not Available
+      </label>
+    </div>
+  </div>
+
+  <!-- Personal Information Card -->
+  <div class="card">
+    <h3><i class="fa-solid fa-id-card"></i> Personal Information</h3>
+    <div class="personal-info">
+      <div>
+        <label>Full Name</label>
+        <span><i class="fa-solid fa-user"></i> {{ staff?.name }}</span>
+      </div>
+      <div>
+        <label>Department</label>
+        <span><i class="fa-solid fa-building"></i> {{ staff?.department }}</span>
+      </div>
+      <div>
+        <label>Designation</label>
+        <span><i class="fa-solid fa-briefcase"></i> {{ staff?.designation || 'Staff Member' }}</span>
+      </div>
+      <div>
+        <label>Email</label>
+        <span><i class="fa-solid fa-envelope"></i> {{ staff?.email }}</span>
+      </div>
+      <div>
+        <label>Password</label>
+        <span><i class="fa-solid fa-lock"></i> {{ staff?.password }}</span>
+      </div>
+      <div>
+        <label>Phone Number</label>
+        <span><i class="fa-solid fa-phone"></i> {{ staff?.mobile }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ✅ Custom Popup -->
+<div class="popup" *ngIf="showPopup">
+  <div class="popup-content">
+    <p>{{ popupMessage }}</p>
+    <button (click)="closePopup()">OK</button>
+  </div>
+</div>
+
